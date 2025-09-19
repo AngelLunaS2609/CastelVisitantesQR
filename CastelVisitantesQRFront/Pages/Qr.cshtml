@@ -1,0 +1,15 @@
+﻿@page
+@model CastelVisitantesQRFront.Pages.QrModel
+@{
+    ViewData["Title"] = "Tu código QR";
+}
+
+<h2>Tu código QR generado</h2>
+
+<p>Este QR contiene el código: <strong>@Model.Code</strong></p>
+
+<img src="data:image/png;base64,@Model.QrBase64" alt="Código QR" />
+
+<a class="btn btn-primary mt-3" href="data:image/png;base64,@Model.QrBase64" download="qr.png">
+    Descargar QR
+</a>

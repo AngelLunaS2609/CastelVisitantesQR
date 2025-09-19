@@ -1,0 +1,30 @@
+﻿@page
+@model CastelVisitantesQRFront.Pages.RegistroModel
+@{
+    ViewData["Title"] = "Registro de Visitante";
+}
+
+<h2>Registro</h2>
+
+<form method="post">
+    <input asp-for="visitante.Name" class="form-control mb-2" placeholder="Nombre" />
+    <input asp-for="visitante.LastName" class="form-control mb-2" placeholder="Apellido" />
+    <input asp-for="visitante.Place" class="form-control mb-2" placeholder="Lugar de visita" />
+    <input asp-for="visitante.Email" class="form-control mb-2" placeholder="Correo" />
+    <button type="submit" class="btn btn-success">Registrar</button>
+</form>
+
+
+@if (Model.RegistroExitoso)
+{
+    <div class="alert alert-success mt-4" role="alert">
+        <h4 class="alert-heading">¡Registro exitoso!</h4>
+        <p>@Model.Mensaje</p>
+        <hr />
+        <p class="mb-0">
+            <a class="btn btn-primary" href="/qr?code=@Model.CodigoGenerado" target="_blank">
+                Descarga tu QR aquí
+            </a>
+        </p>
+    </div>
+}

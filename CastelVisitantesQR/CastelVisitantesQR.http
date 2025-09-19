@@ -1,0 +1,6 @@
+@CastelVisitantesQR_HostAddress = http://localhost:5177
+
+GET {{CastelVisitantesQR_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
